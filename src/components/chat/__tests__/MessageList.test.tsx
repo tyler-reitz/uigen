@@ -1,6 +1,6 @@
 import { test, expect, vi, afterEach } from "vitest";
 import { render, screen, cleanup } from "@testing-library/react";
-import { MessageList } from "../MessageList";
+import { MessageList, EmptyState } from "../MessageList";
 import type { Message } from "ai";
 
 // Mock the MarkdownRenderer component
@@ -12,8 +12,8 @@ afterEach(() => {
   cleanup();
 });
 
-test("MessageList shows empty state when no messages", () => {
-  render(<MessageList messages={[]} />);
+test("EmptyState renders prompt text", () => {
+  render(<EmptyState />);
 
   expect(
     screen.getByText("Start a conversation to generate React components")
@@ -65,7 +65,7 @@ test("MessageList renders messages with parts", () => {
           type: "tool-invocation",
           toolInvocation: {
             toolCallId: "asdf",
-            args: {},
+            args: { command: "create", path: "/App.jsx" },
             toolName: "str_replace_editor",
             state: "result",
             result: "Success",
@@ -78,7 +78,7 @@ test("MessageList renders messages with parts", () => {
   render(<MessageList messages={messages} />);
 
   expect(screen.getByText("Creating your component...")).toBeDefined();
-  expect(screen.getByText("str_replace_editor")).toBeDefined();
+  expect(screen.getByText("Creating /App.jsx")).toBeDefined();
 });
 
 test("MessageList shows content for assistant message with content", () => {
